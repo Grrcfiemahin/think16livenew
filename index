@@ -1,0 +1,107 @@
+import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { FaFacebook, FaTiktok, FaEnvelope, FaGlobe } from 'react-icons/fa';
+
+export default function Think16() {
+  const [whatsOn] = useState([]);
+
+  return (
+    <div className="min-h-screen bg-blue-50 text-gray-800 flex flex-col">
+      {/* Header */}
+      <header className="bg-white shadow-md py-4 px-6 flex justify-between items-center">
+        <motion.img
+          src="/mnt/data/THINK16logo25.png"
+          alt="THINK16 Logo"
+          className="h-12"
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        />
+        <nav className="flex gap-6 text-blue-900 font-semibold">
+          <a href="#about" className="hover:text-red-600">About</a>
+          <a href="#whatsnew" className="hover:text-red-600">What's New</a>
+          <a href="#whatson" className="hover:text-red-600">What's On</a>
+          <a href="#volunteer" className="hover:text-red-600">Volunteer</a>
+          <a href="#sponsors" className="hover:text-red-600">Sponsors</a>
+        </nav>
+      </header>
+
+      {/* Hero Section */}
+      <section className="flex flex-col items-center justify-center text-center py-20 bg-gradient-to-b from-blue-100 to-white">
+        <motion.h1
+          className="text-4xl md:text-6xl font-bold text-blue-900 mb-4"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+        >
+          Empowering Every Child. Inspiring Every Voice.
+        </motion.h1>
+        <p className="text-lg md:text-xl text-gray-600 max-w-2xl">
+          THINK16 is a children's rights organization committed to raising awareness, empowering youth, and protecting every child's right to be heard.
+        </p>
+      </section>
+
+      {/* What's New */}
+      <section id="whatsnew" className="py-16 px-8 bg-white">
+        <motion.h2
+          className="text-3xl font-bold text-blue-900 mb-6"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.6 }}
+        >
+          What's New
+        </motion.h2>
+        <ul className="space-y-3 text-gray-700">
+          <li>🌟 We go live daily on our <a href="https://www.tiktok.com/@think16live" className="text-red-600 underline">TikTok page</a>!</li>
+          <li>🎉 We have a brand new logo — representing love, unity, and hope.</li>
+        </ul>
+      </section>
+
+      {/* What's On */}
+      <section id="whatson" className="py-16 px-8 bg-blue-50">
+        <motion.h2 className="text-3xl font-bold text-blue-900 mb-6">What's On</motion.h2>
+        {whatsOn.length === 0 ? (
+          <p className="text-gray-600 italic">No data to show at the moment</p>
+        ) : (
+          <ul>{whatsOn.map((item, i) => <li key={i}>{item}</li>)}</ul>
+        )}
+      </section>
+
+      {/* Volunteer Section */}
+      <section id="volunteer" className="py-16 px-8 bg-white">
+        <motion.h2 className="text-3xl font-bold text-blue-900 mb-6">Join Us as a Volunteer</motion.h2>
+        <p className="text-gray-700 max-w-2xl">
+          We welcome passionate volunteers both under 16 and over 16 who want to make a difference. 💙<br />
+          To apply, please email us at <a href="mailto:think16live@gmail.com" className="text-red-600 underline">think16live@gmail.com</a>.
+        </p>
+      </section>
+
+      {/* Sponsors Section */}
+      <section id="sponsors" className="py-16 px-8 bg-blue-50">
+        <motion.h2 className="text-3xl font-bold text-blue-900 mb-6">Sponsors & Donors</motion.h2>
+        <ul className="list-disc list-inside text-gray-700">
+          <li>Tristan Merrick</li>
+          <li>Aaron Davies</li>
+          <li>Max Heughan</li>
+          <li>Edward & William Morley</li>
+        </ul>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-blue-900 text-white py-6 px-8 mt-auto">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+          <div>
+            <p className="font-semibold">Chief Executive: Sophie Hamilton</p>
+            <p className="text-sm">© {new Date().getFullYear()} THINK16 — All Rights Reserved</p>
+          </div>
+          <div className="flex gap-4 text-xl">
+            <a href="https://www.facebook.com/profile.php?id=61581892209020" target="_blank" rel="noopener noreferrer"><FaFacebook /></a>
+            <a href="https://bsky.app/profile/think16.bsky.social" target="_blank" rel="noopener noreferrer"><FaGlobe /></a>
+            <a href="https://www.tiktok.com/@think16live" target="_blank" rel="noopener noreferrer"><FaTiktok /></a>
+            <a href="mailto:think16live@gmail.com"><FaEnvelope /></a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
